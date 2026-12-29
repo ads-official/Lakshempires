@@ -1,102 +1,97 @@
-/* Poori website ke har text ko capital (UPPERCASE) karne ke liye */
-* {
-  text-transform: uppercase !important;
-}
-/* Inputs aur Textareas ko normal rakhne ke liye */
-input, textarea {
-  text-transform: none !important;
-}
-html { scroll-behavior: smooth; }
-body { background-color: #0A0E27; }
-
-/* ---------- Crest / crown signature marks ---------- */
-.crest-glow { filter: drop-shadow(0 0 18px rgba(245,166,35,0.35)); }
-
-@keyframes glint {
-  0%, 100% { opacity: 0.55; transform: translateX(-60%) skewX(-20deg); }
-  50% { opacity: 0.9; transform: translateX(160%) skewX(-20deg); }
-}
-.crown-glint::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,0.55) 50%, transparent 60%);
-  animation: glint 4.5s ease-in-out infinite;
-  mix-blend-mode: overlay;
-  pointer-events: none;
+/* Laksh Empires — Luxury Editorial Light Theme (REALTO Inspired) */
+html {
+  scroll-behavior: smooth;
 }
 
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+body {
+  background-color: #F8F7F4;
+  color: #1E1B18;
+  font-family: 'Inter', sans-serif;
 }
-.float-slow { animation: float-slow 6s ease-in-out infinite; }
 
-/* ---------- Scroll reveal ---------- */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
-.reveal.in-view { opacity: 1; transform: translateY(0); }
-.reveal-stagger > * { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal-stagger.in-view > * { opacity: 1; transform: translateY(0); }
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-stagger.in-view > * {
+  opacity: 1;
+  transform: translateY(0);
+}
 .reveal-stagger.in-view > *:nth-child(1) { transition-delay: 0ms; }
-.reveal-stagger.in-view > *:nth-child(2) { transition-delay: 120ms; }
-.reveal-stagger.in-view > *:nth-child(3) { transition-delay: 240ms; }
-.reveal-stagger.in-view > *:nth-child(4) { transition-delay: 360ms; }
-.reveal-stagger.in-view > *:nth-child(5) { transition-delay: 480ms; }
-.reveal-stagger.in-view > *:nth-child(6) { transition-delay: 600ms; }
+.reveal-stagger.in-view > *:nth-child(2) { transition-delay: 100ms; }
+.reveal-stagger.in-view > *:nth-child(3) { transition-delay: 200ms; }
+.reveal-stagger.in-view > *:nth-child(4) { transition-delay: 300ms; }
 
-/* ---------- Section divider ---------- */
-.divider { display:flex; align-items:center; gap:1rem; }
-.divider .line { height:1px; flex:1; background:linear-gradient(90deg, transparent, rgba(245,166,35,0.5), transparent); }
-
-/* ---------- Nav ---------- */
-.nav-link { position: relative; }
-.nav-link::after {
-  content:''; position:absolute; left:0; bottom:-4px; width:0; height:2px;
-  background:#F5A623; transition: width 0.25s ease;
-}
-.nav-link:hover::after { width:100%; }
-.nav-link.active { color:#FFC152; }
-.nav-link.active::after { width:100%; }
-
-/* ---------- Buttons ---------- */
-.btn-gold { transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
-.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -10px rgba(245,166,35,0.55); }
-.btn-gold:active { transform: translateY(0); }
-
-/* ---------- Crest badge (signature tag element) ---------- */
-.crest-badge {
+/* Navigation Active Dot */
+.nav-link {
   position: relative;
-  clip-path: polygon(50% 0%, 100% 20%, 100% 80%, 50% 100%, 0% 80%, 0% 20%);
+  transition: color 0.2s ease;
+}
+.nav-link.active::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background-color: #1E1B18;
+  border-radius: 9999px;
+  margin-right: 6px;
+  vertical-align: middle;
 }
 
-/* ---------- Filter chips (Properties page) ---------- */
-.filter-chip { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
-.filter-chip.active { background-color: #F5A623; color: #0A0E27; border-color: #F5A623; }
-
-/* ---------- Form success animation ---------- */
-@keyframes pop-in {
-  0% { opacity:0; transform: scale(0.85); }
-  60% { opacity:1; transform: scale(1.03); }
-  100% { opacity:1; transform: scale(1); }
+/* Dark Pill Buttons */
+.btn-dark {
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
-.pop-in { animation: pop-in 0.5s ease forwards; }
+.btn-dark:hover {
+  transform: translateY(-2px);
+  background-color: #000000;
+  box-shadow: 0 12px 24px -10px rgba(30, 27, 24, 0.35);
+}
 
-/* ---------- Skyline silhouette ---------- */
-.skyline { fill: #060919; }
+/* Filter Chips (Properties Page) */
+.filter-chip {
+  transition: all 0.2s ease;
+}
+.filter-chip.active {
+  background-color: #1E1B18 !important;
+  color: #FFFFFF !important;
+  border-color: #1E1B18 !important;
+}
 
-/* ---------- Sub-page hero banner ---------- */
-.page-banner { background: radial-gradient(circle at 50% -10%, rgba(245,166,35,0.14), transparent 60%), #0A0E27; }
+/* Oversized Masked Footer Wordmark */
+.masked-brand-text {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-/* ---------- Modal (Properties quick view) ---------- */
-.modal-backdrop { background: rgba(6,9,25,0.82); backdrop-filter: blur(4px); }
-
-/* Focus visibility for accessibility */
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 2px solid #F5A623; outline-offset: 2px; border-radius: 4px;
+::selection {
+  background: #1E1B18;
+  color: #F8F7F4;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crown-glint::after, .float-slow { animation: none !important; }
-  .reveal, .reveal-stagger > * { transition: none !important; opacity:1 !important; transform:none !important; }
+  .reveal, .reveal-stagger > * {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
-
-::selection { background: #F5A623; color: #0A0E27; }

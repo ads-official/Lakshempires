@@ -31,10 +31,12 @@
         transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       }
       #le-ai-messages::-webkit-scrollbar { width: 4px; }
-      #le-ai-messages::-webkit-scrollbar-thumb { background: rgba(245, 166, 35, 0.3); border-radius: 9999px; }
+      #le-ai-messages::-webkit-scrollbar-thumb { background: rgba(245, 166, 35, 0.45); border-radius: 9999px; }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       @keyframes lePulseSlow {
-        0%, 100% { transform: scale(1); opacity: 0.9; }
-        50% { transform: scale(1.08); opacity: 1; box-shadow: 0 0 25px rgba(245, 166, 35, 0.6); }
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); box-shadow: 0 0 18px rgba(245, 166, 35, 0.35); }
       }
       .le-pulse-slow { animation: lePulseSlow 3s infinite ease-in-out; }
     `;
@@ -46,36 +48,36 @@
 
     container.innerHTML = `
       <!-- ============ EXPANDABLE CHAT WINDOW ============ -->
-      <div id="le-ai-window" class="hidden opacity-0 translate-y-4 fixed sm:absolute bottom-0 sm:bottom-20 right-0 sm:right-0 w-full sm:w-[420px] h-[90vh] sm:h-[600px] max-h-[92vh] bg-[#060919]/95 backdrop-blur-xl border border-[#F5A623]/30 rounded-t-3xl sm:rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.9)] flex flex-col overflow-hidden text-[#F3EFE4]">
+      <div id="le-ai-window" class="hidden opacity-0 translate-y-4 fixed sm:absolute bottom-0 sm:bottom-20 right-0 sm:right-0 w-full sm:w-[410px] h-[88vh] sm:h-[590px] max-h-[92vh] bg-[#F8F7F4] border border-black/10 rounded-t-3xl sm:rounded-3xl shadow-[0_24px_60px_rgba(30,27,24,0.18)] flex flex-col overflow-hidden text-[#1E1B18]">
         
         <!-- Header -->
-        <div class="bg-gradient-to-r from-[#0A0E27] via-[#10153A] to-[#0A0E27] px-5 py-4 border-b border-[#F5A623]/25 flex items-center justify-between shrink-0">
+        <div class="bg-white px-5 py-4 border-b border-black/5 flex items-center justify-between shrink-0">
           <div class="flex items-center gap-3">
-            <div class="relative w-10 h-10 rounded-full bg-[#F5A623]/15 border border-[#F5A623]/40 flex items-center justify-center p-1 shadow-inner">
+            <div class="relative w-10 h-10 rounded-full bg-[#F8F7F4] border border-[#F5A623]/40 flex items-center justify-center p-1.5 shadow-sm">
               <img src="ku-removebg-preview.png" alt="Laksh Empires Logo" class="w-full h-full object-contain" />
-              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-[#060919]"></span>
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white"></span>
             </div>
             <div>
               <div class="flex items-center gap-1.5">
-                <span class="font-display font-extrabold text-base sm:text-lg text-gold-500 uppercase">LAKSH EMPIRES</span>
-                <span class="text-[9px] font-bold bg-[#F5A623]/20 text-[#FFD98A] px-1.5 py-0.5 rounded uppercase">24/7 AI</span>
+                <span class="font-display font-extrabold text-sm sm:text-base text-[#F5A623] uppercase tracking-wide">LAKSH EMPIRES</span>
+                <span class="text-[9px] font-bold bg-[#F5A623]/15 text-[#D4820A] px-1.5 py-0.5 rounded-full uppercase">24/7 AI</span>
               </div>
-              <p class="text-[11px] text-cream/60 tracking-wider">Laksh Empires Real Estate Advisor</p>
+              <p class="text-[11px] text-[#6E6A63]">Real Estate Advisor</p>
             </div>
           </div>
 
           <div class="flex items-center gap-1">
-            <button id="le-ai-end-btn" title="End & Email Transcript" class="p-2 rounded-lg text-[#F3EFE4]/60 hover:text-[#FFD98A] hover:bg-[#F5A623]/10 transition-colors text-xs flex items-center gap-1 cursor-pointer">
+            <button id="le-ai-end-btn" type="button" title="End & Email Transcript" class="p-2 rounded-full text-[#6E6A63] hover:text-[#1E1B18] hover:bg-[#F8F7F4] transition-colors cursor-pointer">
               <i data-lucide="mail-check" class="w-4 h-4"></i>
             </button>
-            <button id="le-ai-minimize" class="p-2 rounded-lg text-[#F3EFE4]/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+            <button id="le-ai-minimize" type="button" aria-label="Close chat" class="p-2 rounded-full text-[#6E6A63] hover:text-[#1E1B18] hover:bg-[#F8F7F4] transition-colors cursor-pointer">
               <i data-lucide="x" class="w-5 h-5"></i>
             </button>
           </div>
         </div>
 
         <!-- Notification Banner -->
-        <div id="le-ai-toast" class="hidden bg-[#F5A623]/15 border-b border-[#F5A623]/25 px-4 py-2 text-[11px] text-[#FFD98A] text-center font-medium">
+        <div id="le-ai-toast" class="hidden bg-[#F5A623]/15 border-b border-[#F5A623]/25 px-4 py-2 text-[11px] text-[#A8650A] text-center font-medium">
           Chat transcript synced with Laksh Empires desk.
         </div>
 
@@ -83,62 +85,62 @@
         <div id="le-ai-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-3.5 text-xs">
           <!-- Welcome Message -->
           <div class="flex items-start gap-2.5">
-            <div class="w-7 h-7 rounded-full bg-[#F5A623]/20 border border-[#F5A623]/40 flex items-center justify-center text-[#FFD98A] shrink-0 mt-0.5 p-1">
+            <div class="w-7 h-7 rounded-full bg-white border border-[#F5A623]/40 flex items-center justify-center shrink-0 mt-0.5 p-1 shadow-sm">
               <img src="ku-removebg-preview.png" alt="Laksh Logo" class="w-full h-full object-contain" />
             </div>
-            <div class="bg-[#10153A]/90 border border-[#F5A623]/20 rounded-2xl rounded-tl-sm px-4 py-3 text-[#F3EFE4]/90 max-w-[85%] leading-relaxed shadow">
-              Namaste! Welcome to <strong class="text-[#FFD98A]">Laksh Empires</strong>. I am your 24/7 Property Advisor. Are you looking to buy, sell, or invest in <strong class="text-[#FFD98A]">NOIDA · G.NOIDA · YEIDA · DELHI NCR,  Commercial Shops/Studios, or Luxury Villas</strong> today?
+            <div class="bg-white border border-black/5 rounded-2xl rounded-tl-sm px-4 py-3 text-[#1E1B18] max-w-[85%] leading-relaxed shadow-sm">
+              Namaste! Welcome to <strong class="text-[#D4820A]">Laksh Empires</strong>. I am your 24/7 Property Advisor. Are you looking to buy, sell, or invest in <strong class="text-[#1E1B18]">NOIDA · G.NOIDA · YEIDA · DELHI NCR, Commercial Shops/Studios, or Luxury Villas</strong> today?
             </div>
           </div>
         </div>
 
         <!-- Quick Suggestion Chips -->
-        <div class="px-4 py-2 bg-[#0A0E27]/80 border-t border-[#F5A623]/15 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
-          <button class="le-quick-chip shrink-0 bg-[#10153A] hover:bg-[#F5A623]/20 border border-[#F5A623]/30 rounded-full px-3 py-1.5 text-[11px] text-[#FFD98A] transition-all cursor-pointer">
+        <div class="px-4 py-2.5 bg-white/80 border-t border-black/5 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+          <button type="button" class="le-quick-chip shrink-0 bg-[#F8F7F4] hover:bg-[#F5A623]/15 border border-black/10 hover:border-[#F5A623] rounded-full px-3 py-1.5 text-[11px] font-medium text-[#1E1B18] transition-all cursor-pointer">
             YEIDA Plots Sector 18/20
           </button>
-          <button class="le-quick-chip shrink-0 bg-[#10153A] hover:bg-[#F5A623]/20 border border-[#F5A623]/30 rounded-full px-3 py-1.5 text-[11px] text-[#FFD98A] transition-all cursor-pointer">
+          <button type="button" class="le-quick-chip shrink-0 bg-[#F8F7F4] hover:bg-[#F5A623]/15 border border-black/10 hover:border-[#F5A623] rounded-full px-3 py-1.5 text-[11px] font-medium text-[#1E1B18] transition-all cursor-pointer">
             Commercial Studio / Shop Space
           </button>
-          <button class="le-quick-chip shrink-0 bg-[#10153A] hover:bg-[#F5A623]/20 border border-[#F5A623]/30 rounded-full px-3 py-1.5 text-[11px] text-[#FFD98A] transition-all cursor-pointer">
+          <button type="button" class="le-quick-chip shrink-0 bg-[#F8F7F4] hover:bg-[#F5A623]/15 border border-black/10 hover:border-[#F5A623] rounded-full px-3 py-1.5 text-[11px] font-medium text-[#1E1B18] transition-all cursor-pointer">
             Luxury Villas in Greater Noida
           </button>
-          <button class="le-quick-chip shrink-0 bg-[#10153A] hover:bg-[#F5A623]/20 border border-[#F5A623]/30 rounded-full px-3 py-1.5 text-[11px] text-[#FFD98A] transition-all cursor-pointer">
+          <button type="button" class="le-quick-chip shrink-0 bg-[#F8F7F4] hover:bg-[#F5A623]/15 border border-black/10 hover:border-[#F5A623] rounded-full px-3 py-1.5 text-[11px] font-medium text-[#1E1B18] transition-all cursor-pointer">
             Book Site Visit
           </button>
         </div>
 
         <!-- Lead Strip -->
-        <div id="le-lead-strip" class="bg-[#10153A]/70 px-4 py-2 border-t border-[#F5A623]/10 flex items-center justify-between text-[11px] text-[#F3EFE4]/80">
-          <span class="flex items-center gap-1.5 text-[#FFD98A]">
-            <i data-lucide="phone-call" class="w-3.5 h-3.5"></i> Call Advisor Directly:
+        <div id="le-lead-strip" class="bg-[#F1EFEA] px-4 py-2 border-t border-black/5 flex items-center justify-between text-[11px] text-[#6E6A63]">
+          <span class="flex items-center gap-1.5 font-medium">
+            <i data-lucide="phone-call" class="w-3.5 h-3.5 text-[#D49A2A]"></i> Call Advisor Directly:
           </span>
-          <a href="tel:+919696969916" class="text-[#FFD98A] font-bold underline hover:text-white uppercase tracking-wider">
+          <a href="tel:+919696969916" class="text-[#1E1B18] font-bold hover:text-[#D4820A] transition-colors tracking-wide">
             ${DIRECT_PHONE}
           </a>
         </div>
 
         <!-- Input Area -->
-        <form id="le-ai-form" class="bg-[#0A0E27] p-3 border-t border-[#F5A623]/25 flex items-center gap-2 shrink-0">
+        <form id="le-ai-form" class="bg-white p-3 border-t border-black/5 flex items-center gap-2 shrink-0">
           <input id="le-ai-input" type="text" autocomplete="off" placeholder="Type here (e.g. villa chahiye, budget 1 crore)..." 
-            class="flex-1 bg-[#060919] border border-[#F5A623]/30 focus:border-[#F5A623] rounded-full px-4 py-2.5 text-xs text-[#F3EFE4] placeholder-[#F3EFE4]/40 outline-none transition-colors">
-          <button type="submit" id="le-ai-send" aria-label="Send message" class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#F5A623] to-[#FFD98A] text-[#060919] flex items-center justify-center font-bold hover:brightness-110 active:scale-95 transition-all shadow-md shrink-0 cursor-pointer">
+            class="flex-1 bg-[#F8F7F4] border border-black/10 focus:border-[#F5A623] rounded-full px-4 py-2.5 text-xs text-[#1E1B18] placeholder-[#6E6A63] outline-none transition-colors">
+          <button type="submit" id="le-ai-send" aria-label="Send message" class="w-10 h-10 rounded-full bg-[#F5A623] hover:bg-[#FFC152] text-[#0A0E27] flex items-center justify-center font-bold active:scale-95 transition-all shadow-sm shrink-0 cursor-pointer">
             <i data-lucide="send" class="w-4 h-4 ml-0.5"></i>
           </button>
         </form>
       </div>
 
-      <!-- ============ FLOATING TRIGGER BUTTON ============ -->
-      <button id="le-ai-trigger" type="button" aria-label="Open 24/7 AI Concierge" class="group relative flex items-center gap-2.5 bg-gradient-to-r from-[#0A0E27] via-[#10153A] to-[#0A0E27] border border-[#F5A623]/60 hover:border-[#F5A623] rounded-full p-2.5 sm:px-4 sm:py-3 shadow-[0_8px_30px_rgba(245,166,35,0.35)] transition-all duration-300 hover:scale-105 cursor-pointer">
-        <div class="relative w-10 h-10 rounded-full bg-[#F5A623]/20 flex items-center justify-center text-[#FFD98A] le-pulse-slow p-1">
+      <!-- ============ FLOATING TRIGGER BUTTON (LIGHT LUXURY) ============ -->
+      <button id="le-ai-trigger" type="button" aria-label="Open 24/7 AI Concierge" class="group relative flex items-center gap-2.5 bg-white hover:bg-[#F8F7F4] border-2 border-[#F5A623]/70 hover:border-[#F5A623] rounded-full p-2 sm:px-4 sm:py-2.5 shadow-[0_12px_32px_rgba(30,27,24,0.14)] transition-all duration-300 hover:scale-105 cursor-pointer">
+        <div class="relative w-10 h-10 rounded-full bg-[#F8F7F4] border border-[#F5A623]/30 flex items-center justify-center le-pulse-slow p-1.5">
           <img src="ku-removebg-preview.png" alt="Laksh Logo" class="w-full h-full object-contain" />
-          <span class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full border-2 border-[#060919]"></span>
+          <span class="absolute -top-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white"></span>
         </div>
         <div class="hidden sm:flex flex-col text-left">
-          <span class="font-bold text-xs text-[#FFD98A] tracking-wider uppercase flex items-center gap-1">
+          <span class="font-display font-extrabold text-xs text-[#1E1B18] tracking-wide uppercase flex items-center gap-1">
             24/7 AI Advisor <i data-lucide="chevron-up" class="w-3.5 h-3.5 text-[#F5A623] transition-transform group-hover:-translate-y-0.5"></i>
           </span>
-          <span class="text-[10px] text-[#F3EFE4]/70">Online &bull; Instant Answers</span>
+          <span class="text-[10px] text-[#6E6A63] font-medium">Online &bull; Instant Answers</span>
         </div>
       </button>
     `;
@@ -167,11 +169,11 @@
           win.classList.remove('opacity-0', 'translate-y-4');
           input.focus();
         }, 20);
-        trigger.classList.add('scale-90', 'opacity-80');
+        trigger.classList.add('scale-90', 'opacity-90');
       } else {
         win.classList.add('opacity-0', 'translate-y-4');
         setTimeout(() => win.classList.add('hidden'), 250);
-        trigger.classList.remove('scale-90', 'opacity-80');
+        trigger.classList.remove('scale-90', 'opacity-90');
       }
     }
 
@@ -198,7 +200,6 @@
       input.value = '';
       appendMessage('user', message);
 
-      // Conversational typing simulation
       showTypingIndicator();
       setTimeout(() => {
         removeTypingIndicator();
@@ -227,14 +228,14 @@
 
     msgRow.className = `flex items-start gap-2.5 ${isBot ? '' : 'justify-end'}`;
     msgRow.innerHTML = isBot ? `
-      <div class="w-7 h-7 rounded-full bg-[#F5A623]/20 border border-[#F5A623]/40 flex items-center justify-center text-[#FFD98A] shrink-0 mt-0.5 p-1">
+      <div class="w-7 h-7 rounded-full bg-white border border-[#F5A623]/40 flex items-center justify-center shrink-0 mt-0.5 p-1 shadow-sm">
         <img src="ku-removebg-preview.png" alt="Laksh Logo" class="w-full h-full object-contain" />
       </div>
-      <div class="bg-[#10153A]/90 border border-[#F5A623]/20 rounded-2xl rounded-tl-sm px-4 py-3 text-[#F3EFE4]/90 max-w-[85%] leading-relaxed shadow">
+      <div class="bg-white border border-black/5 rounded-2xl rounded-tl-sm px-4 py-3 text-[#1E1B18] max-w-[85%] leading-relaxed shadow-sm">
         ${escapeHtml(text).replace(/\n/g, '<br>')}
       </div>
     ` : `
-      <div class="bg-gradient-to-r from-[#F5A623] to-[#FFC152] text-[#060919] font-medium rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%] leading-relaxed shadow">
+      <div class="bg-[#F5A623] text-[#0A0E27] font-semibold rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%] leading-relaxed shadow-sm">
         ${escapeHtml(text)}
       </div>
     `;
@@ -256,11 +257,11 @@
     loaderRow.id = 'le-ai-loader';
     loaderRow.className = 'flex items-start gap-2.5';
     loaderRow.innerHTML = `
-      <div class="w-7 h-7 rounded-full bg-[#F5A623]/20 border border-[#F5A623]/40 flex items-center justify-center p-1 shrink-0">
+      <div class="w-7 h-7 rounded-full bg-white border border-[#F5A623]/40 flex items-center justify-center p-1 shrink-0 shadow-sm">
         <img src="ku-removebg-preview.png" class="w-full h-full object-contain" />
       </div>
-      <div class="bg-[#10153A]/90 border border-[#F5A623]/20 rounded-2xl rounded-tl-sm px-4 py-2.5 text-[#FFD98A] max-w-[85%] flex items-center gap-1.5 text-xs">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#F5A623] animate-ping"></span> Laksh Empires Advisor typing...
+      <div class="bg-white border border-black/5 rounded-2xl rounded-tl-sm px-4 py-2.5 text-[#6E6A63] max-w-[85%] flex items-center gap-2 text-xs shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#F5A623] animate-ping"></span> Advisor typing...
       </div>
     `;
     messagesBox.appendChild(loaderRow);
@@ -292,30 +293,26 @@
   function generateConversationalResponse(userInput) {
     const text = userInput.toLowerCase();
 
-    // 1. Phone number or Contact Shared
     if (userProfile.phone && (text.includes(userProfile.phone) || /\d{10}/.test(text))) {
       sendTranscriptToEmail('Client shared contact number in chat');
       return `Thank you! I have registered your number (${userProfile.phone}) with our direct desk. Our Founding Director Lakshay Dawar or a senior portfolio advisor will call you shortly to discuss verified options. What time today or tomorrow would you prefer for a quick discussion?`;
     }
 
-    // 2. Name given
     if (text.startsWith('my name is') || text.includes('mera naam') || /^[a-z]{3,15}\s[a-z]{3,15}$/i.test(userInput.trim())) {
       const name = userInput.replace(/(my name is|mera naam|i am)/gi, '').trim();
       userProfile.name = name;
       return `Pleasure connecting with you, ${name}! Are you looking for property in YEIDA (Yamuna Expressway near Jewar Airport), Greater Noida, or Noida? And what is your target budget range?`;
     }
 
-    // 3. Villa Inquiry
     if (text.includes('villa') || text.includes('kothi') || text.includes('bungalow') || text.includes('independent house')) {
       userProfile.requirement = 'Luxury Villa';
       return `We have prime Luxury Villas available:
-• Ready-to-move designer villas in Alpha-2, Greater Noida
-• Custom turnkey villa construction across YEIDA & Noida Sector 150
+- Ready-to-move designer villas in Alpha-2, Greater Noida
+- Custom turnkey villa construction across YEIDA & Noida Sector 150
 
 Are you looking for a ready-to-move villa or ground-up construction? Also, please share your expected budget and 10-digit WhatsApp number so I can send the detailed layouts and videos.`;
     }
 
-    // 4. Commercial Shops / Studio Spaces
     if (text.includes('shop') || text.includes('studio') || text.includes('commercial') || text.includes('retail') || text.includes('office')) {
       userProfile.requirement = 'Commercial Space';
       return `For Commercial investments, Laksh Empires offers high-yield properties:
@@ -325,17 +322,15 @@ Are you looking for a ready-to-move villa or ground-up construction? Also, pleas
 Which one fits your plan better — a retail shop for business/rental or a studio apartment for passive ROI? What is your budget bracket?`;
     }
 
-    // 5. Plots / Land (YEIDA, Authority plots)
     if (text.includes('plot') || text.includes('land') || text.includes('yeida') || text.includes('sector 18') || text.includes('sector 20') || text.includes('zamin') || text.includes('zameen')) {
       userProfile.requirement = 'Plots / Land';
       return `Laksh Empires is a specialized authority in YEIDA & Greater Noida plots:
-• 120, 300, 500, 1000, and 2000+ sq. mtr clear-title plots in YEIDA Sectors 16, 17, 18, 20 & 22D (close to the upcoming Jewar International Airport).
-• 100% verified documentation and legal due diligence.
+- 120, 300, 500, 1000, and 2000+ sq. mtr clear-title plots in YEIDA Sectors 16, 17, 18, 20 & 22D (close to the upcoming Jewar International Airport).
+- Verified documentation and legal due diligence.
 
 What size plot are you considering, and are you planning this for immediate construction or 2-3 year investment?`;
     }
 
-    // 6. Flats / Apartments
     if (text.includes('flat') || text.includes('apartment') || text.includes('bhk') || text.includes('2bhk') || text.includes('3bhk') || text.includes('4bhk')) {
       userProfile.requirement = 'Apartment';
       return `We deal in verified premium 2, 3, and 4 BHK gated apartments across Noida, Greater Noida, and Delhi NCR with verified paperwork and clear titles.
@@ -343,17 +338,15 @@ What size plot are you considering, and are you planning this for immediate cons
 Are you looking for ready-to-move or under-construction projects, and what is your preferred location?`;
     }
 
-    // 7. Construction / Interiors / Renovation
     if (text.includes('construct') || text.includes('build') || text.includes('interior') || text.includes('renovate') || text.includes('naksha') || text.includes('thekedaar')) {
       userProfile.requirement = 'Construction / Interior';
       return `Under the leadership of Founding Director Lakshay Dawar, Laksh Empires executes turnkey luxury construction:
-• Ground-up villa and independent floor construction (A-grade materials, on-site supervision).
-• Bespoke luxury interior architecture and space planning.
+- Ground-up villa and independent floor construction (A-grade materials, on-site supervision).
+- Bespoke luxury interior architecture and space planning.
 
 Where is your plot/site located, and what is the approximate plot area?`;
     }
 
-    // 8. Budget Mentioned
     if (text.includes('crore') || text.includes('cr') || text.includes('lakh') || text.includes('lacs') || /\d+\s*(k|l|cr)/i.test(text)) {
       userProfile.budget = userInput;
       return `Noted! A budget of ${userInput} opens up excellent prime options with strong appreciation potential in the Noida & YEIDA express corridors.
@@ -361,19 +354,16 @@ Where is your plot/site located, and what is the approximate plot area?`;
 To share the verified shortlist and legal document check directly on WhatsApp, could you please share your name and 10-digit mobile number?`;
     }
 
-    // 9. Site Visit or Meeting Request
     if (text.includes('visit') || text.includes('dekhna') || text.includes('meet') || text.includes('milna') || text.includes('office') || text.includes('address')) {
       return `We would be honored to host you! Our office is located at D-39, Block D, Alpha I, Greater Noida. We also organize personalized on-ground site visits across YEIDA Sectors & Noida.
 
 What date works best for you? Please share your mobile number so our team can coordinate the visit.`;
     }
 
-    // 10. Greetings & Casual Queries
     if (text.includes('hi') || text.includes('hello') || text.includes('hey') || text.includes('namaste')) {
       return `Hello! How can Laksh Empires assist you today? We specialize in YEIDA Plots (Sector 18/20/22D), Commercial Shops/Studios, and Luxury Villa Builds. Tell me what type of property you are exploring!`;
     }
 
-    // Default Conversational Fallback (Always engaging, never static robotic block)
     return `Laksh Empires provides end-to-end advisory across YEIDA, Greater Noida, and Noida — covering Plots, Premium Apartments, Commercial Spaces, and Construction.
 
 Could you tell me a little more about what you are looking for (e.g., plot size, budget, or preferred sector) so I can guide you accurately? Or leave your number and our team will call you directly.`;
@@ -442,7 +432,6 @@ Captured Lead Details:
     return div.innerHTML;
   }
 
-  // Auto transcript dispatch on tab close
   window.addEventListener('beforeunload', () => {
     if (chatHistory.length >= 2 && !transcriptSent) {
       sendTranscriptToEmail('Visitor leaving website page');
