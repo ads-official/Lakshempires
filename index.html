@@ -71,20 +71,20 @@
 
 <body class="bg-cream text-charcoal antialiased">
 
-<!-- ============ HEADER ============ -->
-<header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-cream/85 backdrop-blur-md border-b border-black/5">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+<!-- ============ HEADER (TRANSPARENT TOP + FLOATING NAV PILL) ============ -->
+<header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-transparent">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
     
     <!-- Logo -->
     <a href="index.html" class="flex items-center gap-2.5 shrink-0">
-      <img src="ku-removebg-preview.png" alt="Laksh Empires Logo" class="h-9 w-auto object-contain">
-      <span class="font-display font-extrabold text-lg sm:text-xl tracking-wide text-[#F5A623] uppercase">
+      <img src="ku-removebg-preview.png" alt="Laksh Empires Logo" class="h-8 sm:h-9 w-auto object-contain">
+      <span class="font-display font-extrabold text-base sm:text-xl tracking-wide text-[#F5A623] uppercase whitespace-nowrap drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]">
         LAKSH EMPIRES
       </span>
     </a>
 
     <!-- Floating Pill Navigation -->
-    <nav class="hidden lg:flex items-center gap-7 bg-white/90 border border-black/5 shadow-sm rounded-full px-7 py-2.5 text-sm font-medium text-muted">
+    <nav class="hidden lg:flex items-center gap-7 bg-white/95 border border-black/5 shadow-md rounded-full px-7 py-2.5 text-sm font-medium text-muted">
       <a href="index.html" class="nav-link active text-charcoal font-semibold">Home</a>
       <a href="properties.html" class="nav-link hover:text-charcoal">Properties</a>
       <a href="services.html" class="nav-link hover:text-charcoal">Services</a>
@@ -93,50 +93,79 @@
     </nav>
 
     <!-- Right Buttons -->
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center gap-2.5 shrink-0">
       <a id="whatsapp-trigger" href="https://wa.me/919696969916?text=Hi%20Laksh%20Empires,%20I%20am%20interested%20in%20your%20properties" target="_blank" rel="noopener"
-        class="hidden sm:inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold text-xs px-4 py-2.5 rounded-full transition-all shadow-sm">
+        class="hidden sm:inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold text-xs px-4 py-2.5 rounded-full transition-all shadow-sm whitespace-nowrap">
         <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
       </a>
-      <a href="contact.html" class="bg-[#F5A623] hover:bg-[#FFC152] text-[#0A0E27] font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-all shadow-sm hover:-translate-y-0.5">
+      <a href="contact.html" class="hidden sm:inline-flex items-center bg-[#F5A623] hover:bg-[#FFC152] text-[#0A0E27] font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-all shadow-sm hover:-translate-y-0.5 whitespace-nowrap">
         Contact Us
       </a>
-      <button id="menu-btn" type="button" aria-label="Open menu" class="lg:hidden p-2 rounded-full border border-black/10 text-charcoal">
+      <button id="menu-btn" type="button" aria-label="Open menu" class="lg:hidden w-10 h-10 rounded-full border border-black/10 bg-white/90 text-charcoal flex items-center justify-center shadow-sm cursor-pointer">
         <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Dropdown -->
-  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-black/5 px-6 py-5 flex flex-col gap-4 text-sm font-medium text-charcoal shadow-xl">
-    <a href="index.html" class="font-bold">Home</a>
-    <a href="properties.html" class="text-muted hover:text-charcoal">Projects</a>
-    <a href="services.html" class="text-muted hover:text-charcoal">Services</a>
-    <a href="about.html" class="text-muted hover:text-charcoal">About Us</a>
-    <a href="contact.html" class="text-muted hover:text-charcoal">Contact Us</a>
+  <!-- Refined Mobile Dropdown -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-white/98 backdrop-blur-xl border-t border-black/5 px-6 py-4 shadow-[0_20px_40px_rgba(30,27,24,0.12)]">
+    <nav class="flex flex-col divide-y divide-black/5 text-sm font-medium">
+      <a href="index.html" class="py-3.5 text-charcoal font-bold flex items-center justify-between">
+        Home <span class="w-1.5 h-1.5 rounded-full bg-[#F5A623]"></span>
+      </a>
+      <a href="properties.html" class="py-3.5 text-muted hover:text-charcoal transition-colors">Projects</a>
+      <a href="services.html" class="py-3.5 text-muted hover:text-charcoal transition-colors">Services</a>
+      <a href="about.html" class="py-3.5 text-muted hover:text-charcoal transition-colors">About Us</a>
+      <a href="contact.html" class="py-3.5 text-muted hover:text-charcoal transition-colors">Contact Us</a>
+    </nav>
+    <div class="pt-4 mt-1 flex flex-col gap-2.5">
+      <a href="contact.html" class="w-full text-center bg-[#F5A623] hover:bg-[#FFC152] text-[#0A0E27] font-bold text-xs uppercase tracking-wider py-3 rounded-full shadow-sm">
+        Contact Us
+      </a>
+      <a href="https://wa.me/919696969916?text=Hi%20Laksh%20Empires,%20I%20am%20interested%20in%20your%20properties" target="_blank" rel="noopener"
+        class="w-full text-center bg-[#25D366] text-white font-semibold text-xs py-3 rounded-full shadow-sm flex items-center justify-center gap-1.5">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> Chat on WhatsApp
+      </a>
+    </div>
   </div>
 </header>
 
-<!-- ============ HERO SECTION (REALTO STYLE) ============ -->
-<section class="pt-32 sm:pt-36 pb-10 px-4 sm:px-6">
-  <div class="max-w-7xl mx-auto text-center">
-    <p class="reveal text-xs sm:text-sm font-medium tracking-wide text-[#F5A623] mb-4">
-      Welcome To Laksh Empires · Since 2004
+<!-- ============ HERO SECTION (NO WHITE OVERLAY, FULL SHARP IMAGE) ============ -->
+<section class="relative w-full min-h-[90vh] sm:min-h-screen flex flex-col justify-between overflow-hidden bg-charcoal">
+  <!-- Full-bleed Background Image -->
+ <div class="absolute inset-0 z-0">
+  <video
+    src="https://www.pexels.com/download/video/39576513/"
+    autoplay
+    loop
+    muted
+    playsinline
+    poster="https://images.pexels.com/photos/16573669/pexels-photo-16573669.jpeg"
+    class="w-full h-full object-cover object-center"
+  ></video>
+  <!-- Subtle bottom shadow only for location text contrast -->
+  <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/50 to-transparent"></div>
+</div>
+
+  <!-- Main Hero Content -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-36 md:pt-40 pb-10 flex flex-col items-center text-center">
+    <p class="reveal text-xs sm:text-sm font-semibold tracking-wide text-[#FFC152] mb-4 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
+      Welcome To Laksh Empires &middot; Since 2004
     </p>
 
-    <h1 class="reveal font-display font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tight leading-[1.08] text-charcoal max-w-4xl mx-auto">
-      CRAFTING LEGACIES <br class="hidden sm:block" />
-      BUILDING 
-      <span class="inline-flex items-center justify-center w-10 h-10 sm:w-14 sm:h-14 rounded-2xl border-2 border-charcoal/20 bg-white align-middle mx-1 shadow-sm">
+    <h1 class="reveal font-display font-extrabold tracking-tight leading-[1.08] text-white text-[clamp(2rem,5.8vw,4.75rem)] max-w-4xl mx-auto drop-shadow-[0_4px_18px_rgba(0,0,0,0.55)]">
+      CRAFTING LEGACIES<br class="hidden sm:block" />
+      BUILDING
+      <span class="inline-flex items-center justify-center w-9 h-9 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl border border-white/40 bg-white/95 align-middle mx-1 sm:mx-2 shadow-md">
         <i data-lucide="home" class="w-5 h-5 sm:w-7 sm:h-7 text-charcoal"></i>
       </span>
       FUTURES
     </h1>
 
     <!-- Floating Search Pill Bar -->
-    <form action="properties.html" method="GET" class="reveal relative z-20 max-w-3xl mx-auto mt-10 bg-white rounded-full p-2 sm:p-2.5 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.12)] border border-black/5 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
-      <div class="flex-1 min-w-[120px] px-4 py-1.5 text-left border-r border-black/10 hidden sm:block">
-        <span class="block text-[11px] font-medium text-muted">Category</span>
+    <form action="properties.html" method="GET" class="reveal w-full max-w-3xl mx-auto mt-8 sm:mt-12 bg-white/95 backdrop-blur-md rounded-3xl sm:rounded-full p-3 sm:p-2 sm:pl-6 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.35)] border border-black/5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-1">
+      <div class="flex-1 px-3 py-1.5 text-left border-b sm:border-b-0 sm:border-r border-black/10">
+        <span class="block text-[10px] font-medium uppercase tracking-wider text-muted">Category</span>
         <select name="category" class="w-full bg-transparent text-sm font-semibold text-charcoal outline-none cursor-pointer">
           <option value="all">Buy / Sale</option>
           <option value="sale">Sale</option>
@@ -144,8 +173,8 @@
           <option value="construction">Construction</option>
         </select>
       </div>
-      <div class="flex-1 min-w-[120px] px-4 py-1.5 text-left sm:border-r border-black/10">
-        <span class="block text-[11px] font-medium text-muted">Location</span>
+      <div class="flex-1 px-3 py-1.5 text-left border-b sm:border-b-0 sm:border-r border-black/10">
+        <span class="block text-[10px] font-medium uppercase tracking-wider text-muted">Location</span>
         <select name="location" class="w-full bg-transparent text-sm font-semibold text-charcoal outline-none cursor-pointer">
           <option value="yeida">YEIDA</option>
           <option value="noida">Noida</option>
@@ -153,40 +182,36 @@
           <option value="delhi">Delhi NCR</option>
         </select>
       </div>
-      <div class="flex-1 min-w-[120px] px-4 py-1.5 text-left hidden md:block">
-        <span class="block text-[11px] font-medium text-muted">Property Type</span>
+      <div class="flex-1 px-3 py-1.5 text-left">
+        <span class="block text-[10px] font-medium uppercase tracking-wider text-muted">Property Type</span>
         <select name="type" class="w-full bg-transparent text-sm font-semibold text-charcoal outline-none cursor-pointer">
-          <option value="plots">Plots & Villas</option>
+          <option value="plots">Plots &amp; Villas</option>
           <option value="apartments">Apartments</option>
           <option value="commercial">Commercial</option>
         </select>
       </div>
-      <button type="submit" aria-label="Search properties" class="btn-dark w-12 h-12 rounded-full bg-charcoal text-white flex items-center justify-center shrink-0">
+      <button type="submit" aria-label="Search properties" class="btn-dark w-full sm:w-12 h-12 rounded-2xl sm:rounded-full bg-charcoal hover:bg-[#F5A623] text-white hover:text-[#0A0E27] flex items-center justify-center shrink-0 transition-all cursor-pointer shadow-sm">
         <i data-lucide="search" class="w-5 h-5"></i>
       </button>
     </form>
-
-    <!-- Wide Hero Architecture Image -->
-    <div class="reveal -mt-7 sm:-mt-8 rounded-3xl overflow-hidden shadow-xl max-w-6xl mx-auto relative h-[320px] sm:h-[460px] md:h-[520px]">
-      <img src="https://images.pexels.com/photos/7579042/pexels-photo-7579042.jpeg" alt="Laksh Empires Luxury Architecture" class="w-full h-full object-cover">
-      <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
-      <p class="absolute bottom-6 inset-x-0 text-center text-white/95 text-xs sm:text-sm font-medium tracking-wide">
-        YEIDA &nbsp;·&nbsp; GNIDA &nbsp;·&nbsp; Noida &nbsp;·&nbsp; Delhi NCR
-      </p>
-    </div>
   </div>
+
+  <!-- Bottom Location Strip -->
+  <p class="relative z-10 pb-6 text-center text-white/95 text-xs sm:text-sm font-medium tracking-wide drop-shadow">
+    YEIDA &nbsp;&middot;&nbsp; GNIDA &nbsp;&middot;&nbsp; Noida &nbsp;&middot;&nbsp; Delhi NCR
+  </p>
 </section>
 
 <!-- ============ ABOUT STATEMENT + 3-COLUMN SERVICES ============ -->
-<section class="py-20 sm:py-28 px-5">
+<section class="py-16 sm:py-28 px-5">
   <div class="max-w-5xl mx-auto text-center reveal">
     <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5A623] mb-4">About Laksh Empires</p>
-    <h2 class="font-display font-semibold text-2xl sm:text-4xl leading-snug text-charcoal">
+    <h2 class="font-display font-semibold text-[clamp(1.25rem,3vw,2.25rem)] leading-snug text-charcoal">
       Established In 2004, Laksh Empires Is On A Mission To Craft Legacies Across YEIDA, Noida &amp; Delhi NCR. Led By Lakshay Dawar, We Empower Buyers, Sellers, And Investors.
     </h2>
   </div>
 
-  <div class="max-w-6xl mx-auto mt-16 pt-14 border-t border-black/10 grid sm:grid-cols-3 gap-10 text-center reveal-stagger">
+  <div class="max-w-6xl mx-auto mt-14 sm:mt-16 pt-12 sm:pt-14 border-t border-black/10 grid sm:grid-cols-3 gap-10 text-center reveal-stagger">
     <div class="flex flex-col items-center">
       <div class="w-14 h-14 rounded-2xl bg-white border border-black/5 shadow-sm flex items-center justify-center mb-5">
         <i data-lucide="key-round" class="w-6 h-6 text-amberGold"></i>
@@ -231,36 +256,36 @@
 <!-- ============ POPULAR REGIONS (4 CIRCULAR CARDS) ============ -->
 <section class="py-16 sm:py-24 px-5 bg-white">
   <div class="max-w-6xl mx-auto">
-    <h2 class="reveal font-display font-bold text-3xl sm:text-5xl text-center text-charcoal mb-14">
+    <h2 class="reveal font-display font-bold text-3xl sm:text-5xl text-center text-charcoal mb-10 sm:mb-14">
       Popular Regions
     </h2>
 
-    <div class="reveal-stagger grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+    <div class="reveal-stagger grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8">
       <a href="properties.html" class="group relative aspect-square rounded-full overflow-hidden shadow-md">
         <img src="https://plus.unsplash.com/premium_photo-1663133763113-863f93d0420b?q=80&w=1074&auto=format&fit=crop" alt="YEIDA" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-        <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex items-center justify-center">
-          <span class="text-white font-display font-bold text-lg sm:text-xl tracking-wide">YEIDA</span>
+        <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex items-center justify-center p-2">
+          <span class="text-white font-display font-bold text-base sm:text-xl tracking-wide text-center">YEIDA</span>
         </div>
       </a>
 
       <a href="properties.html" class="group relative aspect-square rounded-full overflow-hidden shadow-md">
         <img src="https://images.unsplash.com/photo-1741764014072-68953e93cd48?q=80&w=1219&auto=format&fit=crop" alt="Noida" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-        <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex items-center justify-center">
-          <span class="text-white font-display font-bold text-lg sm:text-xl tracking-wide">Noida</span>
+        <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex items-center justify-center p-2">
+          <span class="text-white font-display font-bold text-base sm:text-xl tracking-wide text-center">Noida</span>
         </div>
       </a>
 
       <a href="properties.html" class="group relative aspect-square rounded-full overflow-hidden shadow-md">
         <img src="https://plus.unsplash.com/premium_photo-1687960117014-f6463f5b419a?q=80&w=2070&auto=format&fit=crop" alt="Greater Noida" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-        <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex items-center justify-center">
-          <span class="text-white font-display font-bold text-lg sm:text-xl tracking-wide text-center px-2">Greater Noida</span>
+        <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex items-center justify-center p-2">
+          <span class="text-white font-display font-bold text-sm sm:text-xl tracking-wide text-center leading-tight">Greater Noida</span>
         </div>
       </a>
 
       <a href="properties.html" class="group relative aspect-square rounded-full overflow-hidden shadow-md">
         <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop" alt="Delhi NCR" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-        <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex items-center justify-center">
-          <span class="text-white font-display font-bold text-lg sm:text-xl tracking-wide">Delhi NCR</span>
+        <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex items-center justify-center p-2">
+          <span class="text-white font-display font-bold text-base sm:text-xl tracking-wide text-center">Delhi NCR</span>
         </div>
       </a>
     </div>
@@ -374,12 +399,10 @@
       </div>
 
       <div class="flex items-center gap-3 shrink-0">
-        <!-- Write a Review Button -->
         <button id="open-review-modal" type="button"
           class="bg-[#F5A623] hover:bg-[#FFC152] text-[#0A0E27] font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-all shadow-sm cursor-pointer">
           + Write a Review
         </button>
-        <!-- Prev / Next Arrows -->
         <button id="review-prev" type="button" aria-label="Previous review"
           class="w-10 h-10 rounded-full border border-black/15 bg-white text-charcoal hover:bg-charcoal hover:text-white flex items-center justify-center transition-all cursor-pointer">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -391,7 +414,6 @@
       </div>
     </div>
 
-    <!-- Auto-Sliding Review Card -->
     <div id="review-card-wrapper" class="reveal grid md:grid-cols-12 gap-8 items-center bg-cream rounded-3xl p-6 sm:p-10 border border-black/5 transition-opacity duration-300">
       <div class="md:col-span-5 rounded-2xl overflow-hidden h-64 sm:h-72">
         <img id="review-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop" alt="Client Home" class="w-full h-full object-cover">
@@ -404,7 +426,6 @@
             <p id="review-author" class="font-display font-bold text-base text-charcoal"></p>
             <p id="review-role" class="text-muted text-xs"></p>
           </div>
-          <!-- Dots Indicator -->
           <div id="review-dots" class="flex items-center gap-1.5"></div>
         </div>
       </div>
@@ -424,7 +445,6 @@
     <p class="text-muted text-xs mb-6">Rate your experience with Laksh Empires and leave a review.</p>
 
     <form id="add-review-form" class="grid gap-4">
-      <!-- Interactive Star Rating -->
       <div>
         <label class="block text-xs font-semibold text-charcoal mb-2">Your Rating</label>
         <div id="star-picker" class="flex gap-1.5 text-2xl cursor-pointer select-none">
@@ -528,7 +548,6 @@ document.addEventListener('DOMContentLoaded', () => {
     autoSlideTimer = setInterval(() => showReview(currentIndex + 1), 2000);
   }
 
-  // Next / Prev / Dot clicks
   document.getElementById('review-next')?.addEventListener('click', () => { showReview(currentIndex + 1); startAutoSlide(); });
   document.getElementById('review-prev')?.addEventListener('click', () => { showReview(currentIndex - 1); startAutoSlide(); });
   dotsEl?.addEventListener('click', (e) => {
@@ -536,11 +555,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dot) { showReview(Number(dot.dataset.dot)); startAutoSlide(); }
   });
 
-  // Pause auto-slide on hover
   wrapper?.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
   wrapper?.addEventListener('mouseleave', startAutoSlide);
 
-  // Modal Open / Close
   const modal = document.getElementById('review-modal');
   const openBtn = document.getElementById('open-review-modal');
   const closeBtn = document.getElementById('review-modal-close');
@@ -549,7 +566,6 @@ document.addEventListener('DOMContentLoaded', () => {
   closeBtn?.addEventListener('click', closeModal);
   modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-  // Interactive Star Picker
   const ratingInput = document.getElementById('review-rating-input');
   const starBtns = document.querySelectorAll('.star-btn');
   function updatePicker(val) {
@@ -561,7 +577,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   starBtns.forEach(btn => btn.addEventListener('click', () => updatePicker(Number(btn.dataset.value))));
 
-  // Submit New Review
   document.getElementById('add-review-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const newReview = {
@@ -598,8 +613,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="contact.html" class="inline-flex items-center gap-2 bg-[#F5A623] hover:bg-[#FFC152] text-[#0A0E27] font-bold text-xs uppercase tracking-wider px-7 py-3.5 rounded-full transition-all shadow-sm hover:-translate-y-0.5">
-  Get Started Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
-</a>
+          Get Started Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
         <a href="tel:+919696969916" class="inline-flex items-center gap-2 border border-black/15 bg-white text-charcoal font-semibold text-xs px-7 py-3.5 rounded-full hover:bg-black/5 transition-all">
           <i data-lucide="phone-call" class="w-4 h-4"></i> +91 9696969916
         </a>
@@ -611,67 +626,110 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 </section>
 
-<!-- ============ EDITORIAL FOOTER WITH OVERSIZED MASKED WORDMARK ============ -->
-<footer class="bg-sand pt-16 pb-6 border-t border-black/5">
+<!-- ============ EDITORIAL FOOTER (REALTO STYLE WITH IMAGE-MASKED WORDMARK) ============ -->
+<footer class="relative bg-sand border-t border-black/10 pt-12 sm:pt-16 pb-6 overflow-hidden">
   <div class="max-w-7xl mx-auto px-5 sm:px-8">
-    <div class="grid md:grid-cols-3 gap-12 pb-14 border-b border-black/10">
-      <div>
-        <a href="index.html" class="flex items-center gap-2.5 mb-4">
-          <img src="ku-removebg-preview.png" alt="Laksh Empires Logo" class="h-8 w-auto object-contain">
-          <span class="font-display font-extrabold text-lg text-[#F5A623] uppercase">LAKSH EMPIRES</span>
-        </a>
-        <p class="text-muted text-sm max-w-xs leading-relaxed">
-          Crafting legacies and building futures across YEIDA, GNIDA, Noida &amp; Delhi NCR since 2004.
-        </p>
-        <div class="flex gap-2.5 mt-5">
-          <a href="https://www.facebook.com/share/1CNrjirEzr/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"
-            class="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-white transition-all">
-            <i class="fa-brands fa-facebook-f text-sm"></i>
+
+    <!-- Main Divided Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-12 border-b border-black/10">
+
+      <!-- Left Column: Brand + Social Icons -->
+      <div class="md:col-span-4 pb-10 md:pb-12 md:pr-8 md:border-r border-black/10 flex flex-col justify-between gap-6">
+        <div>
+          <a href="index.html" class="flex items-center gap-2.5 mb-4">
+            <img src="ku-removebg-preview.png" alt="Laksh Empires Logo" class="h-8 w-auto object-contain">
+            <span class="font-display font-extrabold text-lg text-[#F5A623] uppercase tracking-wide">LAKSH EMPIRES</span>
           </a>
-          <a href="https://www.instagram.com/lakshempires?stkn=MWp4ajE5MWp3anBzdQ==" target="_blank" rel="noopener" aria-label="Instagram"
-            class="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-white transition-all">
-            <i class="fa-brands fa-instagram text-sm"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/lakshay-dawar-473556374?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn"
-            class="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-white transition-all">
-            <i class="fa-brands fa-linkedin-in text-sm"></i>
-          </a>
+          <p class="text-muted text-xs sm:text-sm max-w-xs leading-relaxed">
+            Find, buy, and invest in verified properties with confidence across YEIDA, GNIDA, Noida &amp; Delhi NCR since 2004.
+          </p>
+        </div>
+
+        <div>
+          <p class="font-display font-bold text-sm text-charcoal mb-3">Contact With Us</p>
+          <div class="flex gap-2.5">
+            <a href="https://www.facebook.com/share/1CNrjirEzr/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"
+              class="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-white transition-all shadow-sm">
+              <i class="fa-brands fa-facebook-f text-sm"></i>
+            </a>
+            <a href="https://www.instagram.com/lakshempires?stkn=MWp4ajE5MWp3anBzdQ==" target="_blank" rel="noopener" aria-label="Instagram"
+              class="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-white transition-all shadow-sm">
+              <i class="fa-brands fa-instagram text-sm"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/lakshay-dawar-473556374?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn"
+              class="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-white transition-all shadow-sm">
+              <i class="fa-brands fa-linkedin-in text-sm"></i>
+            </a>
+          </div>
         </div>
       </div>
 
-      <div>
-        <p class="font-display font-bold text-sm text-charcoal mb-4">Quick Links</p>
-        <ul class="space-y-2.5 text-sm text-muted">
-          <li><a href="index.html" class="hover:text-charcoal transition-colors">Home</a></li>
-          <li><a href="properties.html" class="hover:text-charcoal transition-colors">Projects &amp; Properties</a></li>
-          <li><a href="services.html" class="hover:text-charcoal transition-colors">Services</a></li>
-          <li><a href="about.html" class="hover:text-charcoal transition-colors">About Us</a></li>
-          <li><a href="contact.html" class="hover:text-charcoal transition-colors">Contact Us</a></li>
-        </ul>
-      </div>
+      <!-- Right 2 Columns -->
+      <div class="md:col-span-8 flex flex-col">
+        <!-- Top Nav Pills Row -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 py-6 md:pt-0 md:pb-6 md:pl-8 border-t md:border-t-0 border-b border-black/10">
+          <a href="index.html" class="px-4 py-1.5 rounded-full bg-white border border-black/5 text-xs font-semibold text-charcoal hover:border-[#F5A623] transition-colors shadow-sm">Home</a>
+          <a href="properties.html" class="px-4 py-1.5 rounded-full bg-white border border-black/5 text-xs font-semibold text-charcoal hover:border-[#F5A623] transition-colors shadow-sm">Projects</a>
+          <a href="services.html" class="px-4 py-1.5 rounded-full bg-white border border-black/5 text-xs font-semibold text-charcoal hover:border-[#F5A623] transition-colors shadow-sm">Services</a>
+          <a href="about.html" class="px-4 py-1.5 rounded-full bg-white border border-black/5 text-xs font-semibold text-charcoal hover:border-[#F5A623] transition-colors shadow-sm">About Us</a>
+          <a href="contact.html" class="px-4 py-1.5 rounded-full bg-white border border-black/5 text-xs font-semibold text-charcoal hover:border-[#F5A623] transition-colors shadow-sm">Contact Us</a>
+        </div>
 
-      <div>
-        <p class="font-display font-bold text-sm text-charcoal mb-4">Contact Us</p>
-        <p class="text-sm font-semibold text-charcoal mb-1">+91 9696969916</p>
-        <p class="text-sm text-muted mb-5">lakshempires@gmail.com</p>
-        <a href="https://wa.me/919696969916?text=Hi%20Laksh%20Empires,%20I%20am%20interested%20in%20your%20properties" target="_blank" rel="noopener"
-          class="inline-flex items-center gap-2 bg-[#F5A623] hover:bg-[#FFC152] text-[#0A0E27] font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-full transition-all shadow-sm hover:-translate-y-0.5">
-          Chat on WhatsApp <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-        </a>
+        <!-- Contact Pills & Newsletter Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 flex-1">
+          <!-- Contact Us Pills -->
+          <div class="py-8 md:pl-8 sm:pr-6 sm:border-r border-black/10">
+            <p class="font-display font-bold text-base text-charcoal mb-4">Contact Us</p>
+            <div class="flex flex-col items-start gap-2.5">
+              <a href="tel:+919696969916" class="inline-flex items-center px-4 py-2 rounded-full bg-white border border-black/10 text-xs font-semibold text-charcoal hover:border-[#F5A623] transition-colors shadow-sm">
+                +91 9696969916
+              </a>
+              <a href="mailto:lakshempires@gmail.com" class="inline-flex items-center px-4 py-2 rounded-full bg-white border border-black/10 text-xs font-semibold text-charcoal hover:border-[#F5A623] transition-colors shadow-sm break-all">
+                lakshempires@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Subscribe & Newsletter -->
+          <div class="py-8 sm:pl-6 border-t sm:border-t-0 border-black/10">
+            <p class="font-display font-bold text-base text-charcoal mb-4">Subscribe &amp; Newsletter</p>
+            <form action="https://formsubmit.co/lakshempires@gmail.com" method="POST" class="flex flex-col gap-3">
+              <input type="hidden" name="_subject" value="New Footer Newsletter Subscriber — Laksh Empires">
+              <input type="hidden" name="_captcha" value="false">
+              <div class="relative flex items-center border-b border-black/20 focus-within:border-[#F5A623] pb-2 transition-colors">
+                <input type="email" name="email" required placeholder="Enter Your Email"
+                  class="w-full bg-transparent text-xs sm:text-sm text-charcoal placeholder:text-muted outline-none pr-6">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-charcoal shrink-0"></i>
+              </div>
+              <button type="submit"
+                class="self-start inline-flex items-center gap-2 bg-charcoal hover:bg-[#F5A623] text-white hover:text-[#0A0E27] font-semibold px-6 py-2.5 rounded-full text-xs transition-all cursor-pointer shadow-sm">
+                Subscribe <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 py-6 text-xs text-muted">
+    <!-- Legal Strip -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 py-5 text-[11px] sm:text-xs text-muted">
       <p>&copy; 2026 Laksh Empires. All rights reserved.</p>
-      <p>Led by Lakshay Dawar · Founding Director</p>
+      <p>Led by Lakshay Dawar &middot; Founding Director</p>
+      <div class="flex items-center gap-4">
+        <a href="contact.html" class="hover:text-charcoal transition-colors">Privacy Policy</a>
+        <a href="contact.html" class="hover:text-charcoal transition-colors">Terms &amp; Conditions</a>
+      </div>
     </div>
 
-    <!-- Giant Masked Wordmark (REALTO Signature Footer) -->
-    <div class="w-full overflow-hidden pt-2 text-center select-none">
-      <p class="masked-brand-text text-[11vw] sm:text-[10.5vw] whitespace-nowrap uppercase">
+    <!-- Giant Image-Masked Wordmark (Matched to Hero Image) -->
+    <div class="w-full flex items-center justify-center gap-2 sm:gap-4 pt-2 select-none overflow-hidden">
+      <img src="ku-removebg-preview.png" alt="" class="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain shrink-0">
+      <p class="font-display font-black uppercase tracking-tight leading-none whitespace-nowrap text-[clamp(2rem,9.2vw,8.5rem)] text-transparent bg-clip-text bg-cover bg-center"
+        style="background-image: url('https://images.pexels.com/photos/11014232/pexels-photo-11014232.jpeg');">
         LAKSH EMPIRES
       </p>
     </div>
+
   </div>
 </footer>
 
@@ -719,6 +777,18 @@ document.addEventListener('DOMContentLoaded', () => {
 <script src="ai-assistant.js"></script>
 <script>
   lucide.createIcons();
+
+  // Transparent Header -> Smooth Cream on Scroll
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('site-header');
+    if (window.scrollY > 50) {
+      header.classList.add('bg-cream/90', 'backdrop-blur-md', 'border-b', 'border-black/5', 'shadow-sm');
+      header.classList.remove('bg-transparent');
+    } else {
+      header.classList.remove('bg-cream/90', 'backdrop-blur-md', 'border-b', 'border-black/5', 'shadow-sm');
+      header.classList.add('bg-transparent');
+    }
+  });
 
   // Scroll Reveal Observer
   const revealObserver = new IntersectionObserver((entries) => {
