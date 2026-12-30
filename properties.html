@@ -38,16 +38,16 @@
 <body class="bg-cream text-charcoal antialiased">
 
 <!-- ============ HEADER ============ -->
-<header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-cream/85 backdrop-blur-md border-b border-black/5">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+<header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-cream/90 backdrop-blur-md border-b border-black/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
     <a href="index.html" class="flex items-center gap-2.5 shrink-0">
-      <img src="ku-removebg-preview.png" alt="Laksh Empires Logo" class="h-9 w-auto object-contain">
-      <span class="font-display font-extrabold text-lg sm:text-xl tracking-wide text-[#F5A623] uppercase">
+      <img src="ku-removebg-preview.png" alt="Laksh Empires Logo" class="h-8 sm:h-9 w-auto object-contain">
+      <span class="font-display font-extrabold text-base sm:text-xl tracking-wide text-[#F5A623] uppercase whitespace-nowrap">
         LAKSH EMPIRES
       </span>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-7 bg-white/90 border border-black/5 shadow-sm rounded-full px-7 py-2.5 text-sm font-medium text-muted">
+    <nav class="hidden lg:flex items-center gap-7 bg-white/95 border border-black/5 shadow-sm rounded-full px-7 py-2.5 text-sm font-medium text-muted">
       <a href="index.html" class="nav-link hover:text-charcoal">Home</a>
       <a href="properties.html" class="nav-link active text-charcoal font-semibold">Properties</a>
       <a href="services.html" class="nav-link hover:text-charcoal">Services</a>
@@ -55,63 +55,80 @@
       <a href="contact.html" class="nav-link hover:text-charcoal">Contact</a>
     </nav>
 
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center gap-2.5 shrink-0">
       <a id="whatsapp-trigger" href="https://wa.me/919696969916?text=Hi%20Laksh%20Empires,%20I%20am%20interested%20in%20your%20properties" target="_blank" rel="noopener"
-        class="hidden sm:inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold text-xs px-4 py-2.5 rounded-full transition-all shadow-sm">
+        class="hidden sm:inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold text-xs px-4 py-2.5 rounded-full transition-all shadow-sm whitespace-nowrap">
         <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
       </a>
-      <a href="contact.html" class="bg-[#F5A623] hover:bg-[#FFC152] text-[#0A0E27] font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-all shadow-sm">
+      <a href="contact.html" class="hidden sm:inline-flex items-center bg-[#F5A623] hover:bg-[#FFC152] text-[#0A0E27] font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-all shadow-sm hover:-translate-y-0.5 whitespace-nowrap">
         Contact Us
       </a>
-      <button id="menu-btn" type="button" aria-label="Open menu" class="lg:hidden p-2 rounded-full border border-black/10 text-charcoal">
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-full border border-black/10 bg-white/90 text-charcoal flex items-center justify-center shadow-sm cursor-pointer">
         <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-black/5 px-6 py-5 flex flex-col gap-4 text-sm font-medium text-charcoal shadow-xl">
-    <a href="index.html" class="text-muted hover:text-charcoal">Home</a>
-    <a href="properties.html" class="font-bold">Properties</a>
-    <a href="services.html" class="text-muted hover:text-charcoal">Services</a>
-    <a href="about.html" class="text-muted hover:text-charcoal">About Us</a>
-    <a href="contact.html" class="text-muted hover:text-charcoal">Contact Us</a>
+  <!-- Refined Mobile Dropdown -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-white/98 backdrop-blur-xl border-t border-black/5 px-6 py-4 shadow-[0_20px_40px_rgba(30,27,24,0.12)]">
+    <nav class="flex flex-col divide-y divide-black/5 text-sm font-medium">
+      <a href="index.html" class="py-3.5 text-muted hover:text-charcoal transition-colors">Home</a>
+      <a href="properties.html" class="py-3.5 text-charcoal font-bold flex items-center justify-between">
+        Properties <span class="w-1.5 h-1.5 rounded-full bg-[#F5A623]"></span>
+      </a>
+      <a href="services.html" class="py-3.5 text-muted hover:text-charcoal transition-colors">Services</a>
+      <a href="about.html" class="py-3.5 text-muted hover:text-charcoal transition-colors">About Us</a>
+      <a href="contact.html" class="py-3.5 text-muted hover:text-charcoal transition-colors">Contact Us</a>
+    </nav>
+    <div class="pt-4 mt-1 flex flex-col gap-2.5">
+      <a href="contact.html" class="w-full text-center bg-[#F5A623] hover:bg-[#FFC152] text-[#0A0E27] font-bold text-xs uppercase tracking-wider py-3 rounded-full shadow-sm">
+        Contact Us
+      </a>
+      <a href="https://wa.me/919696969916?text=Hi%20Laksh%20Empires,%20I%20am%20interested%20in%20your%20properties" target="_blank" rel="noopener"
+        class="w-full text-center bg-[#25D366] text-white font-semibold text-xs py-3 rounded-full shadow-sm flex items-center justify-center gap-1.5">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> Chat on WhatsApp
+      </a>
+      <a href="tel:+919696969916" class="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-white font-semibold py-3 rounded-full text-xs uppercase tracking-wider">
+        <i data-lucide="phone-call" class="w-4 h-4"></i> Call Now
+      </a>
+    </div>
   </div>
 </header>
 
 <!-- ============ PAGE BANNER ============ -->
-<section class="pt-36 pb-12 px-5 text-center">
+<section class="pt-28 sm:pt-36 pb-10 sm:pb-12 px-4 sm:px-5 text-center">
   <div class="max-w-3xl mx-auto">
-   <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5A623] mb-3">Properties</p>
-    <h1 class="font-display font-extrabold text-4xl sm:text-6xl text-charcoal tracking-tight">Under the Crown</h1>
-    <p class="mt-4 text-muted text-sm sm:text-base max-w-xl mx-auto">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5A623] mb-3">Properties</p>
+    <h1 class="font-display font-extrabold text-[clamp(2rem,6vw,3.75rem)] leading-[1.1] text-charcoal tracking-tight">Under the Crown</h1>
+    <p class="mt-4 text-muted text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
       Curated plots, luxury homes, and commercial spaces across YEIDA, Greater Noida, Noida &amp; Delhi NCR. Filter below or enquire directly.
     </p>
   </div>
 </section>
 
 <!-- ============ FILTERS + GRID ============ -->
-<section class="pb-24 px-5">
+<section class="pb-16 sm:pb-24 px-4 sm:px-5">
   <div class="max-w-7xl mx-auto">
 
     <!-- Filter Chips -->
-    <div class="flex flex-wrap justify-center gap-2.5 mb-12">
-      <button type="button" class="filter-chip active border border-black/15 text-charcoal text-xs font-semibold px-6 py-2.5 rounded-full bg-white cursor-pointer" data-filter="all">All</button>
-      <button type="button" class="filter-chip border border-black/15 text-muted text-xs font-semibold px-6 py-2.5 rounded-full bg-white cursor-pointer hover:text-charcoal" data-filter="sale">Sale</button>
-      <button type="button" class="filter-chip border border-black/15 text-muted text-xs font-semibold px-6 py-2.5 rounded-full bg-white cursor-pointer hover:text-charcoal" data-filter="purchase">Purchase</button>
-      <button type="button" class="filter-chip border border-black/15 text-muted text-xs font-semibold px-6 py-2.5 rounded-full bg-white cursor-pointer hover:text-charcoal" data-filter="construction">Construction</button>
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-8 sm:mb-12">
+      <button type="button" class="filter-chip active border border-black/15 text-charcoal text-xs font-semibold px-5 sm:px-6 py-2.5 rounded-full bg-white cursor-pointer" data-filter="all">All</button>
+      <button type="button" class="filter-chip border border-black/15 text-muted text-xs font-semibold px-5 sm:px-6 py-2.5 rounded-full bg-white cursor-pointer hover:text-charcoal" data-filter="sale">Sale</button>
+      <button type="button" class="filter-chip border border-black/15 text-muted text-xs font-semibold px-5 sm:px-6 py-2.5 rounded-full bg-white cursor-pointer hover:text-charcoal" data-filter="purchase">Purchase</button>
+      <button type="button" class="filter-chip border border-black/15 text-muted text-xs font-semibold px-5 sm:px-6 py-2.5 rounded-full bg-white cursor-pointer hover:text-charcoal" data-filter="construction">Construction</button>
     </div>
 
     <!-- Property Cards Grid -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
 
       <!-- 1. Commercial Studio -->
       <article data-category="sale" data-title="Commercial Studio Apartments" data-location="NOIDA · G.NOIDA · YEIDA · DELHI NCR"
         class="group bg-white rounded-3xl overflow-hidden border border-black/5 shadow-sm hover:shadow-xl transition-all duration-300">
-        <div class="relative h-56 overflow-hidden">
+        <div class="relative h-52 sm:h-56 overflow-hidden">
           <img src="Commercial Studio Apartments.jpg" alt="Commercial Studio Apartments" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <span class="absolute top-4 left-4 bg-white/95 text-charcoal text-[11px] font-bold px-3.5 py-1 rounded-full shadow-sm">• Sale</span>
         </div>
-        <div class="p-6">
+        <div class="p-5 sm:p-6">
           <h3 class="font-display font-bold text-xl text-charcoal mb-1">Commercial Studios</h3>
           <p class="text-muted text-xs font-medium mb-5">Noida · G.Noida · YEIDA · Delhi NCR</p>
           <button type="button" data-view-details class="text-charcoal font-semibold text-xs inline-flex items-center gap-1.5 border border-black/15 px-5 py-2.5 rounded-full hover:bg-charcoal hover:text-white transition-all cursor-pointer">
@@ -123,11 +140,11 @@
       <!-- 2. Commercial Shop Space -->
       <article data-category="sale" data-title="Commercial Shop Space" data-location="NOIDA · G.NOIDA · YEIDA · DELHI NCR"
         class="group bg-white rounded-3xl overflow-hidden border border-black/5 shadow-sm hover:shadow-xl transition-all duration-300">
-        <div class="relative h-56 overflow-hidden">
+        <div class="relative h-52 sm:h-56 overflow-hidden">
           <img src="https://images.unsplash.com/photo-1761333482894-700fc6aebd47?q=80&w=687&auto=format&fit=crop" alt="Commercial Shop Space" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
           <span class="absolute top-4 left-4 bg-white/95 text-charcoal text-[11px] font-bold px-3.5 py-1 rounded-full shadow-sm">• Sale</span>
         </div>
-        <div class="p-6">
+        <div class="p-5 sm:p-6">
           <h3 class="font-display font-bold text-xl text-charcoal mb-1">Commercial Shop Space</h3>
           <p class="text-muted text-xs font-medium mb-5">Noida · G.Noida · YEIDA · Delhi NCR</p>
           <button type="button" data-view-details class="text-charcoal font-semibold text-xs inline-flex items-center gap-1.5 border border-black/15 px-5 py-2.5 rounded-full hover:bg-charcoal hover:text-white transition-all cursor-pointer">
@@ -139,11 +156,11 @@
       <!-- 3. Residential Plots -->
       <article data-category="sale" data-title="Residential Plots in YEIDA" data-location="SECTOR 16, 17, 18, 20, 22D"
         class="group bg-white rounded-3xl overflow-hidden border border-black/5 shadow-sm hover:shadow-xl transition-all duration-300">
-        <div class="relative h-56 overflow-hidden">
+        <div class="relative h-52 sm:h-56 overflow-hidden">
           <img src="https://plus.unsplash.com/premium_photo-1663133763113-863f93d0420b?q=80&w=1074&auto=format&fit=crop" alt="Modern residential plot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <span class="absolute top-4 left-4 bg-white/95 text-charcoal text-[11px] font-bold px-3.5 py-1 rounded-full shadow-sm">• Sale</span>
         </div>
-        <div class="p-6">
+        <div class="p-5 sm:p-6">
           <h3 class="font-display font-bold text-xl text-charcoal mb-1">Residential Plots in YEIDA</h3>
           <p class="text-muted text-xs font-medium mb-5">Sector 16, 17, 18, 20, 22D</p>
           <button type="button" data-view-details class="text-charcoal font-semibold text-xs inline-flex items-center gap-1.5 border border-black/15 px-5 py-2.5 rounded-full hover:bg-charcoal hover:text-white transition-all cursor-pointer">
@@ -155,11 +172,11 @@
       <!-- 4. Premium Apartments -->
       <article data-category="purchase" data-title="Premium Apartments" data-location="NOIDA · G.NOIDA · YEIDA · DELHI NCR"
         class="group bg-white rounded-3xl overflow-hidden border border-black/5 shadow-sm hover:shadow-xl transition-all duration-300">
-        <div class="relative h-56 overflow-hidden">
+        <div class="relative h-52 sm:h-56 overflow-hidden">
           <img src="https://images.unsplash.com/photo-1741764014072-68953e93cd48?q=80&w=1219&auto=format&fit=crop" alt="Premium apartment building" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <span class="absolute top-4 left-4 bg-white/95 text-charcoal text-[11px] font-bold px-3.5 py-1 rounded-full shadow-sm">• Purchase</span>
         </div>
-        <div class="p-6">
+        <div class="p-5 sm:p-6">
           <h3 class="font-display font-bold text-xl text-charcoal mb-1">Premium Apartments</h3>
           <p class="text-muted text-xs font-medium mb-5">Noida · G.Noida · YEIDA · Delhi NCR</p>
           <button type="button" data-view-details class="text-charcoal font-semibold text-xs inline-flex items-center gap-1.5 border border-black/15 px-5 py-2.5 rounded-full hover:bg-charcoal hover:text-white transition-all cursor-pointer">
@@ -171,11 +188,11 @@
       <!-- 5. Custom Villa Build -->
       <article data-category="construction" data-title="Custom Luxury Villa" data-location="NOIDA · G.NOIDA · YEIDA · DELHI NCR"
         class="group bg-white rounded-3xl overflow-hidden border border-black/5 shadow-sm hover:shadow-xl transition-all duration-300">
-        <div class="relative h-56 overflow-hidden">
+        <div class="relative h-52 sm:h-56 overflow-hidden">
           <img src="https://plus.unsplash.com/premium_photo-1687960117014-f6463f5b419a?q=80&w=2070&auto=format&fit=crop" alt="Custom Villa Build" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <span class="absolute top-4 left-4 bg-white/95 text-charcoal text-[11px] font-bold px-3.5 py-1 rounded-full shadow-sm">• Construction</span>
         </div>
-        <div class="p-6">
+        <div class="p-5 sm:p-6">
           <h3 class="font-display font-bold text-xl text-charcoal mb-1">Luxury Villa Build</h3>
           <p class="text-muted text-xs font-medium mb-5">Noida · G.Noida · YEIDA · Delhi NCR</p>
           <button type="button" data-view-details class="text-charcoal font-semibold text-xs inline-flex items-center gap-1.5 border border-black/15 px-5 py-2.5 rounded-full hover:bg-charcoal hover:text-white transition-all cursor-pointer">
@@ -187,11 +204,11 @@
       <!-- 6. Commercial Frontage -->
       <article data-category="sale" data-title="Commercial Frontage" data-location="NOIDA · G.NOIDA · YEIDA · DELHI NCR"
         class="group bg-white rounded-3xl overflow-hidden border border-black/5 shadow-sm hover:shadow-xl transition-all duration-300">
-        <div class="relative h-56 overflow-hidden">
+        <div class="relative h-52 sm:h-56 overflow-hidden">
           <img src="https://i.pinimg.com/474x/38/20/e8/3820e8ed733fa711362383defdd25b02.jpg" alt="Commercial building" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <span class="absolute top-4 left-4 bg-white/95 text-charcoal text-[11px] font-bold px-3.5 py-1 rounded-full shadow-sm">• Sale</span>
         </div>
-        <div class="p-6">
+        <div class="p-5 sm:p-6">
           <h3 class="font-display font-bold text-xl text-charcoal mb-1">Commercial Frontage</h3>
           <p class="text-muted text-xs font-medium mb-5">Noida · G.Noida · YEIDA · Delhi NCR</p>
           <button type="button" data-view-details class="text-charcoal font-semibold text-xs inline-flex items-center gap-1.5 border border-black/15 px-5 py-2.5 rounded-full hover:bg-charcoal hover:text-white transition-all cursor-pointer">
@@ -206,18 +223,18 @@
 
 <!-- ============ PROPERTY ENQUIRY FORM MODAL ============ -->
 <div id="property-modal" style="display: none;" class="fixed inset-0 z-[1000] bg-black/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
-  <div class="relative bg-white border border-black/10 rounded-3xl max-w-xl w-full my-8 p-6 sm:p-8 shadow-2xl">
+  <div class="relative bg-white border border-black/10 rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto my-4 p-5 sm:p-8 shadow-2xl">
     <button id="modal-close" type="button" aria-label="Close" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-cream hover:bg-charcoal hover:text-white flex items-center justify-center text-charcoal transition-colors cursor-pointer">
       <i data-lucide="x" class="w-5 h-5"></i>
     </button>
 
-    <div class="mb-6 border-b border-black/10 pb-4">
+    <div class="mb-5 sm:mb-6 border-b border-black/10 pb-4 pr-10">
       <span id="modal-badge" class="inline-block bg-cream text-charcoal border border-black/10 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">SALE</span>
-      <h3 id="modal-property-name" class="font-display font-bold text-2xl text-charcoal">Property Enquiry</h3>
+      <h3 id="modal-property-name" class="font-display font-bold text-xl sm:text-2xl text-charcoal">Property Enquiry</h3>
       <p id="modal-property-location" class="text-muted text-xs font-medium mt-0.5">Noida · G.Noida · YEIDA · Delhi NCR</p>
     </div>
 
-    <form id="property-enquiry-form" action="https://formsubmit.co/lakshempires@gmail.com" method="POST" class="grid gap-4">
+    <form id="property-enquiry-form" action="https://formsubmit.co/lakshempires@gmail.com" method="POST" class="grid gap-3.5 sm:gap-4">
       <input type="hidden" name="_subject" value="New Property Enquiry — Laksh Empires Website">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -227,7 +244,7 @@
       <input type="text" name="Client_Name" required placeholder="Your Full Name"
         class="w-full bg-cream border border-black/10 focus:border-charcoal rounded-xl px-4 py-3 text-sm text-charcoal outline-none">
 
-      <div class="grid sm:grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <input type="tel" name="Phone_Number" required pattern="[0-9+ ]{7,15}" placeholder="10-Digit Phone Number"
           class="w-full bg-cream border border-black/10 focus:border-charcoal rounded-xl px-4 py-3 text-sm text-charcoal outline-none">
         <input type="text" name="Budget_Range" placeholder="Estimated Budget"
@@ -248,24 +265,24 @@
 </div>
 
 <!-- ============ FOOTER ============ -->
-<footer class="bg-sand pt-16 pb-6 border-t border-black/5">
+<footer class="bg-sand pt-12 sm:pt-16 pb-6 border-t border-black/5">
   <div class="max-w-7xl mx-auto px-5 sm:px-8">
-    <div class="grid md:grid-cols-3 gap-12 pb-12 border-b border-black/10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12 pb-10 sm:pb-12 border-b border-black/10">
       <div>
         <a href="index.html" class="flex items-center gap-2.5 mb-4">
           <img src="ku-removebg-preview.png" alt="Laksh Empires Logo" class="h-8 w-auto object-contain">
-          <span class="font-display font-extrabold text-lg text-[#F5A623]">LAKSH EMPIRES</span>
+          <span class="font-display font-extrabold text-lg text-[#F5A623] uppercase">LAKSH EMPIRES</span>
         </a>
-        <p class="text-muted text-sm max-w-xs">Crafting legacies and building futures across YEIDA, GNIDA, Noida &amp; Delhi NCR since 2004.</p>
+        <p class="text-muted text-sm max-w-xs leading-relaxed">Crafting legacies and building futures across YEIDA, GNIDA, Noida &amp; Delhi NCR since 2004.</p>
       </div>
       <div>
         <p class="font-display font-bold text-sm text-charcoal mb-4">Quick Links</p>
         <ul class="space-y-2 text-sm text-muted">
-          <li><a href="index.html" class="hover:text-charcoal">Home</a></li>
-          <li><a href="properties.html" class="hover:text-charcoal">Properties</a></li>
-          <li><a href="services.html" class="hover:text-charcoal">Services</a></li>
-          <li><a href="about.html" class="hover:text-charcoal">About Us</a></li>
-          <li><a href="contact.html" class="hover:text-charcoal">Contact Us</a></li>
+          <li><a href="index.html" class="hover:text-charcoal transition-colors">Home</a></li>
+          <li><a href="properties.html" class="hover:text-charcoal transition-colors">Properties</a></li>
+          <li><a href="services.html" class="hover:text-charcoal transition-colors">Services</a></li>
+          <li><a href="about.html" class="hover:text-charcoal transition-colors">About Us</a></li>
+          <li><a href="contact.html" class="hover:text-charcoal transition-colors">Contact Us</a></li>
         </ul>
       </div>
       <div>
@@ -283,15 +300,24 @@
 document.addEventListener('DOMContentLoaded', () => {
   lucide.createIcons();
 
+  // Mobile Menu Toggle + Close on Outside Click
   const menuBtn = document.getElementById('menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   if (menuBtn && mobileMenu) {
     menuBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      mobileMenu.classList.toggle('hidden');
+      const isOpen = !mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', isOpen);
+    });
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
+  // Filter Chips
   const chips = document.querySelectorAll('.filter-chip');
   const articles = document.querySelectorAll('article[data-category]');
   chips.forEach(chip => {
@@ -306,6 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Property Enquiry Modal
   const modal = document.getElementById('property-modal');
   const modalClose = document.getElementById('modal-close');
   const propNameEl = document.getElementById('modal-property-name');

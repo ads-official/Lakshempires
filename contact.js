@@ -8,16 +8,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    errorBox.classList.add('hidden');
+
+    if (errorBox) errorBox.classList.add('hidden');
+    if (success) success.classList.add('hidden');
 
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
 
-    const originalLabel = submitBtn.textContent;
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
+    const originalLabel = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+    }
 
     try {
       const res = await fetch(form.action, {
@@ -28,14 +33,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!res.ok) throw new Error('Request failed');
 
-      success.classList.remove('hidden');
+      if (success) {
+        success.classList.remove('hidden');
+        success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        setTimeout(() => { success.classList.add('hidden'); }, 5000);
+      }
+
       form.reset();
-      setTimeout(() => { success.classList.add('hidden'); }, 5000);
     } catch (err) {
-      errorBox.classList.remove('hidden');
+      if (errorBox) {
+        errorBox.classList.remove('hidden');
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalLabel;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+        submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+      }
     }
   });
 });
